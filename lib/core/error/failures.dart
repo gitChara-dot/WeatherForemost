@@ -64,6 +64,6 @@ final class ParsingFailure extends Failure {
 
 final class UnexpectedFailure extends Failure {
   const UnexpectedFailure([
-    super.message = "An un expected error has occurred. Please try again.",
+    super.message = "An unexpected error has occurred. Please try again.",
   ]);
 }
