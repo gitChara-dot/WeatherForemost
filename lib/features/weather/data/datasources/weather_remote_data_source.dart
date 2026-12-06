@@ -1,5 +1,3 @@
-
-
 import 'package:dio/dio.dart';
 import 'package:weather_foremost/core/error/exceptions.dart';
 import 'package:weather_foremost/core/network/dio_exception_mapper.dart';
@@ -11,7 +9,7 @@ abstract interface class WeatherRemoteDataSource {
   Future<CurrentWeatherDto> getCurrentWeather(String locationKey);
 }
 
-class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource{
+class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource {
   final Dio _dio;
 
   const WeatherRemoteDataSourceImpl(this._dio);
@@ -70,5 +68,4 @@ class WeatherRemoteDataSourceImpl implements WeatherRemoteDataSource{
     }
     return transformedData;
   }
-
 }
