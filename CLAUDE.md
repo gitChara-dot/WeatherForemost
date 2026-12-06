@@ -60,7 +60,7 @@ Dependency Inversion Principle (DIP):
 - Never hardcode API keys, tokens, passwords, or private endpoints anywhere in source code, comments, or tests.
 - Never commit .env files or local secret configuration files to Git. Keep .env and secret files listed in .gitignore.
 - Provide API keys at build or run time using --dart-define (or a gitignored environment file paired with a committed .env.example that contains placeholder names only).
-- Never print, log, or display API keys in console output, Dio interceptors, error banners, or crash reports. Because AccuWeather passes the API key as a query parameter, strip or redact query secrets before logging any request URL or error details.
+- Never print, log, or display API keys in console output, Dio interceptors, error banners, or crash reports. Redact Authorization headers (Bearer tokens) and any sensitive query parameters before logging request details or errors.
 - Never disable SSL or TLS certificate validation.
 - Never display raw stack traces, server payloads, or internal exception strings directly to users. Map errors to clear, user-friendly messages.
 - Treat all external API data as untrusted input and validate it at the Data layer boundary before constructing Domain entities.
@@ -70,8 +70,17 @@ Dependency Inversion Principle (DIP):
 - Use Dio as the single HTTP client, configured centrally in lib/core/network.
 - Configure explicit connect, receive, and send timeouts on every Dio instance.
 - Inject the AccuWeather API key through a dedicated Dio interceptor rather than duplicating it across endpoint calls.
-- Handle and distinguish network connectivity failures, timeouts, invalid or missing API keys, and HTTP status codes 400, 401, 403, 404, 429, and 500+.
-- Catch low-level DioException and parsing errors in the Data layer and convert them into typed domain Failures so the UI can show clear feedback and a retry action.
+- Handle and distinguish network connectivity failures, timeouts, invalid or missing API keys, and HTTP status codes using the error definitions in lib/core/error/exceptions.dart and lib/core/error/failures.dart as the single source of truth:
+  - No connectivity / socket error: NetworkException -> NetworkFailure
+  - Connect, send, or receive timeout: RequestTimeoutException -> RequestTimeoutFailure
+  - HTTP 400 (bad request): BadRequestException -> BadRequestFailure
+  - HTTP 401 (missing or invalid API key) and HTTP 403 (forbidden): UnauthorizedException -> UnauthorizedFailure
+  - HTTP 404 (not found): NotFoundException -> NotFoundFailure
+  - HTTP 429 (AccuWeather quota exceeded): RateLimitException -> RateLimitFailure
+  - HTTP 500+ (server error): ServerException -> ServerFailure
+  - Malformed or unexpected JSON structure: ParsingException -> ParsingFailure
+  - Unclassified errors: UnexpectedFailure
+- Catch low-level DioException and parsing errors in the Data layer and convert them into typed domain Failures via Result<T> so the UI can show clear feedback and a retry action.
 - Debounce city autocomplete input and enforce a minimum query length before making network calls to protect user experience and API rate limits.
 
 ## Defensive Null Safety and JSON Parsing
