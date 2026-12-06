@@ -1,4 +1,4 @@
-abstract class DataException implements Exception {
+sealed class DataException implements Exception {
   final String message;
   final int? errorCode;
 
@@ -9,66 +9,54 @@ abstract class DataException implements Exception {
   }
 }
 
-class NetworkException extends DataException {
-  const NetworkException([
-    super.message = "No internet / connection failure",
-    super.errorCode,
-  ]);
+final class NetworkException extends DataException {
+  const NetworkException([String? message, int? errorCode])
+    : super(message ?? 'No internet / connection failure', errorCode);
 }
 
-class RequestTimeoutException extends DataException {
-  const RequestTimeoutException([
-    super.message = "Time exceeded without response",
-    super.errorCode,
-  ]);
+final class RequestTimeoutException extends DataException {
+  const RequestTimeoutException([String? message, int? errorCode])
+    : super(message ?? 'Time exceeded without response', errorCode);
 }
 
-class UnauthorizedException extends DataException {
-  const UnauthorizedException._(super.message, super.errorCode);
-
-  factory UnauthorizedException([bool hasApiKey = false]) {
-    String message = "Missing API Key";
-    int code = 401;
-    if (hasApiKey) {
-      code = 403;
-      message = "Not authorized.";
-    }
-    return UnauthorizedException._(message, code);
-  }
+final class UnauthorizedException extends DataException {
+  const UnauthorizedException([String? message, int? errorCode = 401])
+    : super(
+        message ?? 'Invalid API Key or not authorized for this operation.',
+        errorCode,
+      );
 }
 
-class BadRequestException extends DataException {
-  const BadRequestException([
-    super.message =
-        "Server couldn't handle your request, please check valid data",
-    super.errorCode = 400,
-  ]);
+final class BadRequestException extends DataException {
+  const BadRequestException([String? message, int? errorCode = 400])
+    : super(
+        message ??
+            "Server couldn't handle your request, please check valid data",
+        errorCode,
+      );
 }
 
-class NotFoundException extends DataException {
-  const NotFoundException([
-    super.message = "Resource could not be found",
-    super.errorCode = 404,
-  ]);
+final class NotFoundException extends DataException {
+  const NotFoundException([String? message, int? errorCode = 404])
+    : super(message ?? 'Resource could not be found', errorCode);
 }
 
-class RateLimitException extends DataException {
-  const RateLimitException([
-    super.message = "Exceeded AccuWeather's quota",
-    super.errorCode = 429,
-  ]);
+final class RateLimitException extends DataException {
+  const RateLimitException([String? message, int? errorCode = 429])
+    : super(message ?? "Exceeded AccuWeather's quota", errorCode);
 }
 
-class ServerException extends DataException {
-  const ServerException([
-    super.message = "Failed operation on server's end",
-    super.errorCode = 500,
-  ]);
+final class ServerException extends DataException {
+  const ServerException([String? message, int? errorCode = 500])
+    : super(message ?? "Failed operation on server's end", errorCode);
 }
 
-class ParsingException extends DataException {
-  const ParsingException([
-    super.message = "Unexpected response/request structure",
-    super.errorCode,
-  ]);
+final class ParsingException extends DataException {
+  const ParsingException([String? message, int? errorCode])
+    : super(message ?? 'Unexpected response/request structure', errorCode);
+}
+
+final class UnexpectedException extends DataException {
+  const UnexpectedException([String? message, int? errorCode])
+    : super(message ?? 'Unknown error.', errorCode);
 }
