@@ -1,0 +1,53 @@
+import 'package:weather_foremost/core/utils/json_parse_extension.dart';
+import 'package:weather_foremost/features/weather/domain/entities/current_weather.dart';
+
+final class CurrentWeatherDto {
+  final int? weatherIcon;
+  final String weatherText;
+  final DateTime? observationTime;
+  final double? celsiusTemp;
+
+  const CurrentWeatherDto({
+    this.weatherIcon,
+    required this.weatherText,
+    this.observationTime,
+    this.celsiusTemp,
+  });
+
+  factory CurrentWeatherDto.fromJson(Map<String, dynamic> json) {
+    int? weatherIcon = json.getValue<int>(['WeatherIcon']);
+    String? weatherText = json.getValue<String>(['WeatherText']);
+    String? timeString =
+        json.getValue<String>(['LocalObservationDateTime']) ?? '';
+    double? celsiusTemp = json.getValue<double>([
+      'Temperature',
+      'Metric',
+      'Value',
+    ]);
+
+    DateTime? observationTime;
+    if (timeString.isNotEmpty) {
+      observationTime = DateTime.tryParse(timeString);
+    }
+
+    if (weatherText == null || weatherText.trim().isEmpty) {
+      weatherText = "Unknown";
+    }
+
+    return CurrentWeatherDto(
+      weatherText: weatherText,
+      weatherIcon: weatherIcon,
+      observationTime: observationTime,
+      celsiusTemp: celsiusTemp,
+    );
+  }
+
+  CurrentWeather toEntity() {
+    return CurrentWeather(
+      weatherText: weatherText,
+      iconCode: weatherIcon,
+      observationTime: observationTime,
+      celsiusTemp: celsiusTemp,
+    );
+  }
+}
