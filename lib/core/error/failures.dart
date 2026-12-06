@@ -21,15 +21,10 @@ final class RequestTimeoutFailure extends Failure {
 }
 
 final class UnauthorizedFailure extends Failure {
-  const UnauthorizedFailure._(super.message);
-
-  factory UnauthorizedFailure([bool hasApiKey = false]) {
-    String message = "Missing API Key. Please configure it safely.";
-    if (hasApiKey) {
-      message = "Not authorized to do this operation on your current profile.";
-    }
-    return UnauthorizedFailure._(message);
-  }
+  const UnauthorizedFailure([
+    super.message =
+        "Missing/Invalid API Key or you lack permissions. Please double check.",
+  ]);
 }
 
 final class BadRequestFailure extends Failure {
