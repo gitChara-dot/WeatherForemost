@@ -25,16 +25,17 @@ final class CurrentWeatherDto {
       'Metric',
       'Value',
     ]);
-    if ((weatherIcon == null || weatherIcon < 0) &&
-        (weatherText.trim().isEmpty) &&
-        (timeString.trim().isEmpty) &&
-        (celsiusTemp == null)) {
-      throw ParsingException("No useful field was found.");
-    }
     DateTime? observationTime;
     if (timeString.isNotEmpty) {
       observationTime = DateTime.tryParse(timeString);
     }
+    if ((weatherIcon == null || weatherIcon < 0) &&
+        (weatherText.trim().isEmpty) &&
+        (observationTime == null) &&
+        (celsiusTemp == null)) {
+      throw ParsingException("No useful field was found.");
+    }
+
 
     if (weatherText.trim().isEmpty) {
       weatherText = "Unknown";
