@@ -12,10 +12,7 @@ void main() {
       'WeatherText': 'Cloudy',
       'LocalObservationDateTime': validIsoTime,
       'Temperature': <String, dynamic>{
-        'Metric': <String, dynamic>{
-          'Value': 13.9,
-          'Unit': 'C',
-        },
+        'Metric': <String, dynamic>{'Value': 13.9, 'Unit': 'C'},
       },
     };
   }

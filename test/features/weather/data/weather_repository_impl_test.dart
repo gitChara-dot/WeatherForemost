@@ -11,9 +11,10 @@ import 'package:weather_foremost/features/weather/domain/entities/city_suggestio
 import 'package:weather_foremost/features/weather/domain/entities/current_weather.dart';
 import 'package:weather_foremost/features/weather/domain/repositories/weather_repository.dart';
 
-class MockWeatherRemoteDataSource extends Mock implements WeatherRemoteDataSource{}
+class MockWeatherRemoteDataSource extends Mock
+    implements WeatherRemoteDataSource {}
 
-void main(){
+void main() {
   late MockWeatherRemoteDataSource source;
   late WeatherRepository repository;
 
@@ -33,18 +34,15 @@ void main(){
     (const UnexpectedException(), const UnexpectedFailure()),
   ];
 
-  group('.getCurrentWeather', (){
-    test('Returns success when the dataSource succeeds', () async{
+  group('.getCurrentWeather', () {
+    test('Returns success when the dataSource succeeds', () async {
       const dto = CurrentWeatherDto(weatherText: 'Sunny');
       const dtoEntity = CurrentWeather(weatherText: 'Sunny');
       when(() => source.getCurrentWeather('123')).thenAnswer((_) async => dto);
 
       final result = await repository.getCurrentWeather('123');
 
-      expect(
-        result,
-        const Success<CurrentWeather>(data: dtoEntity)
-      );
+      expect(result, const Success<CurrentWeather>(data: dtoEntity));
       verify(() => source.getCurrentWeather('123')).called(1);
     });
     for (final (exception, failure) in errorCases) {
@@ -62,9 +60,8 @@ void main(){
     test(
       'Returns Error(UnexpectedFailure) when source throws a non-DataException',
       () async {
-        when(
-          () => source.getCurrentWeather('123'),
-        ).thenThrow(Exception('boom!'));
+        when(() => source.getCurrentWeather('123'))
+            .thenThrow(Exception('boom!'));
         final result = await repository.getCurrentWeather('123');
 
         expect(
@@ -77,42 +74,49 @@ void main(){
   });
 
   group('.searchCities', () {
-    test('Returns Success with mapped entities when dataSource succeeds', () async {
-      const dtos = [
-        CitySuggestionDto(
-          locationKey: '347936',
-          name: 'Miami',
-          region: 'Florida',
-          country: 'United States',
-        ),
-      ];
-      const expectedEntities = [
-        CitySuggestion(
-          locationKey: '347936',
-          name: 'Miami',
-          region: 'Florida',
-          country: 'United States',
-        ),
-      ];
-      when(() => source.searchCities('Mi')).thenAnswer((_) async => dtos);
+    test(
+      'Returns Success with mapped entities when dataSource succeeds',
+      () async {
+        const dtos = [
+          CitySuggestionDto(
+            locationKey: '347936',
+            name: 'Miami',
+            region: 'Florida',
+            country: 'United States',
+          ),
+        ];
+        const expectedEntities = [
+          CitySuggestion(
+            locationKey: '347936',
+            name: 'Miami',
+            region: 'Florida',
+            country: 'United States',
+          ),
+        ];
+        when(() => source.searchCities('Mi')).thenAnswer((_) async => dtos);
 
-      final result = await repository.searchCities('Mi');
+        final result = await repository.searchCities('Mi');
 
-      expect(
-        result,
-        const Success<List<CitySuggestion>>(data: expectedEntities),
-      );
-      verify(() => source.searchCities('Mi')).called(1);
-    });
+        expect(
+          result,
+          const Success<List<CitySuggestion>>(data: expectedEntities),
+        );
+        verify(() => source.searchCities('Mi')).called(1);
+      },
+    );
 
-    test('Returns Success with empty list when dataSource returns []', () async {
-      when(() => source.searchCities('Zzz')).thenAnswer((_) async => const []);
+    test(
+      'Returns Success with empty list when dataSource returns []',
+      () async {
+        when(() => source.searchCities('Zzz'))
+            .thenAnswer((_) async => const []);
 
-      final result = await repository.searchCities('Zzz');
+        final result = await repository.searchCities('Zzz');
 
-      expect(result, const Success<List<CitySuggestion>>(data: []));
-      verify(() => source.searchCities('Zzz')).called(1);
-    });
+        expect(result, const Success<List<CitySuggestion>>(data: []));
+        verify(() => source.searchCities('Zzz')).called(1);
+      },
+    );
 
     for (final (exception, failure) in errorCases) {
       test(
