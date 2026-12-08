@@ -4,7 +4,7 @@ import 'package:weather_foremost/features/weather/domain/entities/city_suggestio
 import 'package:weather_foremost/features/weather/domain/entities/current_weather.dart';
 import 'package:weather_foremost/features/weather/domain/entities/tracked_city.dart';
 import 'package:weather_foremost/features/weather/domain/repositories/weather_repository.dart';
-import 'package:weather_foremost/features/weather/presentation/cubit/weather_search_state.dart';
+import 'package:weather_foremost/features/weather/presentation/cubit/weather_state.dart';
 
 class WeatherCubit extends Cubit<WeatherState> {
   final WeatherRepository repo;
