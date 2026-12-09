@@ -42,24 +42,12 @@ class WeatherCubit extends Cubit<WeatherState> {
   }
 
   bool _isDuplicate(String locationKey) {
-    if (state.cities.any(((element) => element.locationKey == locationKey))) {
-      return true;
-    }
-    return false;
+    return state.cities.any((element) => element.locationKey == locationKey);
   }
 
   List<TrackedCity> _returnListWithoutCity(String locationKey) {
     return state.cities
-        .where(((element) => locationKey != element.locationKey))
+        .where((element) => locationKey != element.locationKey)
         .toList();
-  }
-
-  void removeCityAndEmit(String locationKey) {
-    List<TrackedCity> list = _returnListWithoutCity(locationKey);
-    if (list.isEmpty) {
-      emit(WeatherInitial());
-      return;
-    }
-    emit(WeatherLoaded(cities: list));
   }
 }
