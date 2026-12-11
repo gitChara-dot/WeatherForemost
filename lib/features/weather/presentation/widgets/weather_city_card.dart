@@ -19,6 +19,7 @@ class WeatherCityCard extends StatelessWidget {
           children: [
             Expanded(
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [Text(city.name), Text(city.description)],
               ),
             ),
