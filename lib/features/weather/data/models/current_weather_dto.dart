@@ -36,7 +36,6 @@ final class CurrentWeatherDto {
       throw ParsingException("No useful field was found.");
     }
 
-
     if (weatherText.trim().isEmpty) {
       weatherText = "Unknown";
     }

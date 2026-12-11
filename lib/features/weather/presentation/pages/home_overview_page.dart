@@ -32,7 +32,7 @@ class HomeOverviewPage extends StatelessWidget {
               cities.isEmpty
                   ? 'Open the Cities tab to search and track your favorite locations.'
                   : 'You are currently tracking ${cities.length} '
-                      '${cities.length == 1 ? 'city' : 'cities'}.',
+                        '${cities.length == 1 ? 'city' : 'cities'}.',
               style: theme.textTheme.bodyMedium?.copyWith(
                 color: colorScheme.outline,
               ),
@@ -91,7 +91,7 @@ class HomeOverviewPage extends StatelessWidget {
                   subtitle: Text(
                     latestCity.currentWeather.celsiusTemp != null
                         ? '${latestCity.currentWeather.weatherText} • '
-                            '${latestCity.currentWeather.celsiusTemp!.toStringAsFixed(1)}°C'
+                              '${latestCity.currentWeather.celsiusTemp!.toStringAsFixed(1)}°C'
                         : latestCity.currentWeather.weatherText,
                   ),
                   trailing: Text(

@@ -7,19 +7,20 @@ abstract final class AppTheme {
   static const Color darkWeatherBadge = Color(0xFF1A3552);
 
   static ThemeData get lightTheme {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: brandBlue,
-      brightness: Brightness.light,
-    ).copyWith(
-      primary: brandBlue,
-      onPrimary: Colors.white,
-      primaryContainer: lightWeatherBadge,
-      onPrimaryContainer: const Color(0xFF1A1A1A),
-      surface: Colors.white,
-      onSurface: const Color(0xFF1F2937),
-      outline: const Color(0xFF9CA3AF),
-      outlineVariant: const Color(0xFFD1D5DB),
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: brandBlue,
+          brightness: Brightness.light,
+        ).copyWith(
+          primary: brandBlue,
+          onPrimary: Colors.white,
+          primaryContainer: lightWeatherBadge,
+          onPrimaryContainer: const Color(0xFF1A1A1A),
+          surface: Colors.white,
+          onSurface: const Color(0xFF1F2937),
+          outline: const Color(0xFF9CA3AF),
+          outlineVariant: const Color(0xFFD1D5DB),
+        );
 
     return _buildTheme(
       colorScheme: colorScheme,
@@ -29,19 +30,20 @@ abstract final class AppTheme {
   }
 
   static ThemeData get darkTheme {
-    final colorScheme = ColorScheme.fromSeed(
-      seedColor: brandBlue,
-      brightness: Brightness.dark,
-    ).copyWith(
-      primary: const Color(0xFF4DA3FF),
-      onPrimary: Colors.white,
-      primaryContainer: darkWeatherBadge,
-      onPrimaryContainer: const Color(0xFFE5F2FF),
-      surface: const Color(0xFF1E1E1E),
-      onSurface: const Color(0xFFF3F4F6),
-      outline: const Color(0xFF6B7280),
-      outlineVariant: const Color(0xFF374151),
-    );
+    final colorScheme =
+        ColorScheme.fromSeed(
+          seedColor: brandBlue,
+          brightness: Brightness.dark,
+        ).copyWith(
+          primary: const Color(0xFF4DA3FF),
+          onPrimary: Colors.white,
+          primaryContainer: darkWeatherBadge,
+          onPrimaryContainer: const Color(0xFFE5F2FF),
+          surface: const Color(0xFF1E1E1E),
+          onSurface: const Color(0xFFF3F4F6),
+          outline: const Color(0xFF6B7280),
+          outlineVariant: const Color(0xFF374151),
+        );
 
     return _buildTheme(
       colorScheme: colorScheme,
